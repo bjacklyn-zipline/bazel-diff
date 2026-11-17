@@ -1,0 +1,30 @@
+load("@rules_go//go:def.bzl", "go_library")
+load("@rules_proto//proto:defs.bzl", "proto_library")
+load("@rules_proto_grpc_python//:defs.bzl", "python_proto_library")
+load("@rules_python//python:defs.bzl", "py_test")
+
+go_library(
+    name = "go_lib",
+    srcs = ["lib.go"],
+    importpath = "example.com/gazelle_python_impact_repro",
+    deps = ["@com_github_pkg_errors//:errors"],
+)
+
+proto_library(
+    name = "message_proto",
+    srcs = ["message.proto"],
+)
+
+python_proto_library(
+    name = "message_py",
+    protos = [":message_proto"],
+)
+
+py_test(
+    name = "python_test",
+    srcs = ["python_test.py"],
+    deps = [
+        ":message_py",
+        "@pytest_deps//pytest",
+    ],
+)
